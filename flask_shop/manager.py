@@ -1,40 +1,43 @@
-from flask import Flask
-from os import urandom
-from flask_sqlalchemy import SQLAlchemy
+from flask_shop_1 import create_app
+from flask_migrate import Migrate
+from flask_shop_1 import db
+from flask_cors import CORS
+import traceback
+import atexit
 
-#创建一个Flask应用实例
-app = Flask(__name__)
 
-class Config:
-    #设置数据库参数
-    MYSQL_DIALECT = 'mysql'
-    MYSQL_DRIVER = 'pymysql'
-    MYSQL_HOST = 'localhost'
-    MYSQL_PORT = 3306
-    MYSQL_USER = 'root'
-    MYSQL_PASSWORD = '123456'
-    MYSQL_DB = 'flask_shop'
-    MYSQL_CHARSET = 'utf8mb4'
 
-    # 数据库连接URI
-    SQLALCHEMY_DATABASE_URI= f'{MYSQL_DIALECT}+{MYSQL_DRIVER}://{MYSQL_USER}:{MYSQL_PASSWORD}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DB}?charset={MYSQL_CHARSET}'
+app = create_app('development')
 
-    # 数据库盐
-    SECRET_KEY= urandom(24)
+@app.errorhandler(Exception)
+def handle_exception(e):
+    print(f"服务器错误: {str(e)}")
+    print(f"错误堆栈: {traceback.format_exc()}")
+    return {'msg': f'服务器内部错误: {str(e)}', 'status': 500}, 500
 
-    #DEBUG模式
-    DEBUG = True
+# 完善 CORS 配置，明确允许的来源和方法
+CORS(
+    app,
+    resources={
+        r"/*": {
+            "origins": ["http://localhost:8080", "http://127.0.0.1:8080"],
+            "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+            "allow_headers": ["Content-Type", "Authorization", "token"],
+            "supports_credentials": True  #支持携带 Cookie 或其它的认证信息。
+        }
+    }
+)
 
-app.config.from_object(Config)
+#创建Flask-Migrate数据库迁移实例
+Migrate(app, db)
 
-#创建SQLAlchemy数据库实例
-db = SQLAlchemy(app)
+# 初始化定时任务调度器
+from flask_shop_1.scheduler import init_scheduler, shutdown_scheduler
+init_scheduler(app)
 
-@app.route('/')
-def index():
-    return 'Hello World!'
-
+# 注册退出处理函数
+atexit.register(shutdown_scheduler)
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='127.0.0.1', port=5000, debug=True)

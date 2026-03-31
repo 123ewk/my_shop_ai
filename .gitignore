@@ -1,0 +1,84 @@
+node_modules
+
+# Python virtual environments
+venv/
+env/
+.venv/
+.env/
+shop/
+ENV/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 忽略同级flask_shop文件夹内的test目录（精准匹配）
+flask_shop/test/
+flask_shop/Config.py
+flask_shop/static/
+vue_shop/node_modules/
+vue_shop/dist/
+vue_shop/yarn.lock
+vue_shop/*.png
+AGENTS.md
+项目说明文档.md
+
+# sql
+*.sql
+
+.trae/
+
+flask_shop/migrations/
+
+*.png
+
+*.lock
