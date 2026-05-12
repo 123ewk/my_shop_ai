@@ -74,5 +74,10 @@ def create_app(config_name):
     #注册蓝图
     app.register_blueprint(analysis_bp)
 
+    #获取蓝图对象
+    from .agent_chat import agent_chat_bp
+    #注册蓝图
+    app.register_blueprint(agent_chat_bp)
+
     #返回Flask应用实例
     return app

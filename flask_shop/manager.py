@@ -1,3 +1,4 @@
+# Active: 1769840967100@@127.0.0.1@3306@flask_shop
 from flask_shop_1 import create_app
 from flask_migrate import Migrate
 from flask_shop_1 import db

@@ -690,6 +690,21 @@ export const getRecentOrders = (params) => {
     return http.get(`${base.baseURL}${base.analysisRecentOrders}`, params)
 }
 
+/**
+ * Agent 对话
+ * @param {Object} data - 请求参数
+ * @param {string} data.question - 用户问题
+ * @returns {Promise} - 返回 Agent 回答
+ */
+export const agentChat = (data) => {
+    return service({
+        method: 'post',
+        url: `${base.baseURL}${base.agentChat}`,
+        data,
+        timeout: 120000,
+    })
+}
+
 // 导出所有 API 接口
 export default {
     login,
@@ -758,4 +773,5 @@ export default {
     getCategorySales,
     getHotProducts,
     getRecentOrders,
+    agentChat,
 }

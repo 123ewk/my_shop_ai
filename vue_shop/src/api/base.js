@@ -64,5 +64,7 @@ const base = {
     analysisCategorySales: '/analysis/category_sales/',
     analysisHotProducts: '/analysis/hot_products/',
     analysisRecentOrders: '/analysis/recent_orders/',
+    agentChat: '/agent/chat/',
+    agentChatStream: '/agent/chat/stream/',
 }
 export default base

@@ -72,6 +72,12 @@ const routes = [
         component: () => import('../views/DataView.vue'),
         meta: { requiresAuth: true, requiresLevel: [0, 1] }
       },
+      {
+        path: '/menu/agent_chat',
+        name: 'agent-chat',
+        component: () => import('../views/AgentChatView.vue'),
+        meta: { requiresAuth: true, requiresLevel: [0, 1] }
+      },
     ]
   }
 ]

@@ -82,3 +82,10 @@ flask_shop/migrations/
 *.png
 
 *.lock
+
+# Environment files with secrets
+.env
+*.env
+
+# Claude Code
+.claude/
